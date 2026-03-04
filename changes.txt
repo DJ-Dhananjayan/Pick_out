@@ -1,0 +1,57 @@
+# Implementation Plan & Changes Log
+
+## User Requirements
+1. **Authentication**: Login page with Name, Email, Password. Users can separate posts and responses.
+2. **User Database**: Maintain student data based on credentials.
+3. **Privacy & Visibility**:
+   - Posts visible to all.
+   - Application status visible only to the Poster and the Applicant.
+4. **Application Fields**: LinkedIn and GitHub repository links required for applicants.
+5. **Soft Delete**: When a post is "deleted", it hides from the public feed but remains visible to the creator with all applicant data.
+
+## Implementation Steps
+
+### Backend (Spring Boot)
+- [ ] **User Entity**: Create `User` entity with name, email, password.
+- [ ] **Auth**: Implement simple authentication (Login/Signup endpoints).
+- [ ] **Post Entity**: Add `isDeleted` flag (Soft Delete).
+- [ ] **Application Entity**: Create entity to link `User` and `Post` with fields:
+    - Status (Applied, Accepted, Rejected, etc.)
+    - LinkedIn URL
+    - GitHub URL
+- [ ] **API Updates**:
+    - `POST /auth/register`
+    - `POST /auth/login`
+    - `GET /posts` (Filter out `isDeleted=true`)
+    - `GET /my-posts` (Include `isDeleted=true` for owner)
+    - `POST /posts/{id}/apply` (With duplicate check)
+    - `GET /applications` (For applicants to see status)
+    - `GET /posts/{id}/applications` (For post owners)
+
+### Frontend (React)
+- [ ] **Pages**:
+    - `Login.jsx`
+    - `Signup.jsx`
+    - `Dashboard.jsx` (Manage my posts)
+- [ ] **Modals/Forms**:
+    - Update `ApplyForm` to include LinkedIn & GitHub inputs.
+- [ ] **State Management**: Manage User Session (Context or LocalStorage).
+
+---
+## Change Log
+- [2026-02-16] Initial plan created.
+- [2026-02-16] Implemented Backend:
+    - Updated `Student` entity (password field).
+    - Updated `Requirement` entity (soft delete).
+    - Created `Application` entity and repository.
+    - Updated `StudentController` (Login/Register).
+    - Updated `RequirementService` (Soft delete, My Posts).
+    - Created `ApplicationController` and `ApplicationService`.
+- [2026-02-16] Implemented Frontend:
+    - Added `AuthContext` for session management.
+    - Created `Login` and `Signup` pages.
+    - Created `Dashboard` for managing posts and applications.
+    - Refactored `App.jsx` with Routing and Protected Routes.
+    - Updated `Feed.jsx` to show open posts and apply button.
+    - Added `Students.jsx` and `Skills.jsx` pages.
+    - Updated `App.css` with new styles.
